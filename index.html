@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibragim & Aidana Wedding</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #faf8f3;
+  color: #665344;
+  text-align: center;
+}
+
+button { cursor: pointer; }
+
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(145deg,#fffdf8,#eee5d8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.envelope {
+  width: min(340px,85vw);
+  height: 225px;
+  background: #f5ecdf;
+  border: 1px solid #d9c6a3;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 40px #9b806633;
+  overflow: hidden;
+  transition: .8s;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg,transparent 49%,#e8d8c3 50%);
+  clip-path: polygon(0 0,100% 0,50% 65%);
+}
+
+.seal {
+  z-index: 1;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#e7cf9b,#a77a39);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  box-shadow: 0 3px 15px #96733c55;
+}
+
+#opening h2 {
+  font-size: 27px;
+  color: #a17b45;
+  margin-bottom: 25px;
+}
+
+#opening p { letter-spacing: 2px; }
+
+.open-btn {
+  margin-top: 28px;
+  padding: 14px 32px;
+  border: 1px solid #b8955b;
+  border-radius: 30px;
+  background: #fffaf0;
+  color: #927044;
+  font-size: 16px;
+}
+
+#opening.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+header {
+  padding: 65px 15px 40px;
+  background: linear-gradient(#f5eee3,#fffdf9);
+}
+
+h1 {
+  font-size: clamp(34px,8vw,55px);
+  font-weight: normal;
+  color: #ae8a51;
+  font-style: italic;
+}
+
+.heart { color: #c48c83; }
+
+.subtitle {
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.flower {
+  font-size: 32px;
+  color: #c6a778;
+  margin: 20px;
+}
+
+section {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 30px 22px;
+}
+
+.card {
+  background: #fffefa;
+  border: 1px solid #e9ddc9;
+  padding: 30px 20px;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px #9b806615;
+}
+
+h2 {
+  color: #a17d4c;
+  font-weight: normal;
+}
+
+.names {
+  font-size: 30px;
+  color: #ae8a51;
+  font-style: italic;
+}
+
+.invitation {
+  line-height: 1.9;
+  font-size: 18px;
+}
+
+.details {
+  line-height: 2.2;
+  font-size: 18px;
+}
+
+.details strong { color: #a17d4c; }
+
+#countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timebox {
+  background: #f4ecdf;
+  padding: 15px;
+  min-width: 65px;
+  border-radius: 5px;
+  color: #967341;
+}
+
+.timebox strong {
+  display: block;
+  font-size: 23px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  max-height: 350px;
+}
+
+.upload {
+  margin: 12px auto;
+  padding: 12px;
+  border: 1px dashed #b99c70;
+  background: #fffdf8;
+  border-radius: 8px;
+  display: block;
+  max-width: 100%;
+}
+
+input[type=file] {
+  max-width: 100%;
+}
+
+.music-btn {
+  background: #b28c55;
+  color: white;
+  border: 0;
+  padding: 12px 25px;
+  border-radius: 30px;
+  margin: 10px;
+}
+
+footer {
+  padding: 50px 15px;
+  background: #f0e7d9;
+  color: #a17d4c;
+  font-size: 20px;
+}
+
+footer h2 { font-style: italic; }
+
+.hidden { display: none; }
+
+@media(max-width:400px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING ENVELOPE -->
+
+<div id="opening">
+  <h2>Wedding Invitation</h2>
+  <div class="envelope">
+    <div class="seal">♥</div>
+  </div>
+  <p>IBRAGIM & AIDANA</p>
+  <button class="open-btn" onclick="openInvitation()">
+    КОНВЕРТТИ АЧУУ
+  </button>
+</div>
+
+<!-- MUSIC -->
+
+<audio id="music" loop></audio>
+
+<header>
+  <div class="flower">✿ ❀ ✿</div>
+  <p class="subtitle">ҮЙЛӨНҮҮ ТОЮНА ЧАКЫРУУ</p>
+  <h1>IBRAGIM <span class="heart">♥</span> AIDANA</h1>
+  <p class="subtitle">20 DECEMBER 2026</p>
+  <div class="flower">❀</div>
+</header>
+
+<section>
+  <div class="card">
+    <h2>Урматтуу туугандар!</h2>
+    <p class="invitation">
+      Сиздерди балдарыбыз Ибрагим менен Айдананын
+      үйлөнүү тоюна келип, баталарыңызды берип,
+      кадырлуу коногубуз болуп кетүүгө чакырабыз!
+    </p>
+    <p class="names">Ибрагим & Айдана</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Тойго чейин калды</h2>
+    <div id="countdown">
+      <div class="timebox"><strong id="days">0</strong>Күн</div>
+      <div class="timebox"><strong id="hours">0</strong>Саат</div>
+      <div class="timebox"><strong id="minutes">0</strong>Мүнөт</div>
+      <div class="timebox"><strong id="seconds">0</strong>Секунд</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card details">
+    <h2>Тойдун күнү</h2>
+    <strong>20-декабрь, 2026-жыл</strong><br>
+    Саат: 18:00
+    <hr>
+    <h2>Дарегибиз</h2>
+    Базар-Коргон шаары<br>
+    «Долоно» рестораны
+    <br><br>
+    <a href="https://www.google.com/maps/search/?api=1&query=Dolono+Restaurant+Bazar-Korgon"
+       target="_blank" style="color:#a17d4c">
+       Картаны ачуу
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Эсте каларлык көз ирмемдер</h2>
+    <div class="gallery" id="gallery"></div>
+    
+    <p>Сүрөттөрдү жүктөө</p>
+    <input class="upload" type="file"
+      accept="image/*" multiple
+      onchange="loadPhotos(event)">
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Музыка</h2>
+    <p>Биздин кубанычыбызга жагымдуу обон кошуңуз.</p>
+    <button class="music-btn" onclick="toggleMusic()">
+      ♫ Музыканы күйгүзүү / өчүрүү
+    </button>
+    <p>MP3 музыка жүктөө</p>
+    <input class="upload" type="file"
+      accept="audio/mpeg,audio/mp3,audio/*"
+      onchange="loadMusic(event)">
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Той ээлери</h2>
+    <p class="names">Алима</p>
+    <p class="invitation">
+      Тойго келип, конок болуп кетиңиздер!
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="flower">❀ ♥ ❀</div>
+  <h2>IBRAGIM & AIDANA</h2>
+  Сиздерди күтөбүз!
+</footer>
+
+<script>
+
+// OPEN ENVELOPE
+function openInvitation() {
+  document.getElementById("opening").classList.add("hide");
+  document.getElementById("music").play().catch(() => {});
+}
+
+// MUSIC UPLOAD
+function loadMusic(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const music = document.getElementById("music");
+  music.src = URL.createObjectURL(file);
+  music.play().catch(() => {
+    alert("Музыканы ойнотуу үчүн конвертти басыңыз.");
+  });
+}
+
+// PLAY / PAUSE
+function toggleMusic() {
+  const music = document.getElementById("music");
+  if (music.paused) {
+    music.play().catch(() => {});
+  } else {
+    music.pause();
+  }
+}
+
+// PHOTO UPLOAD
+function loadPhotos(event) {
+  const gallery = document.getElementById("gallery");
+  const files = Array.from(event.target.files);
+
+  files.forEach(file => {
+    if (!file.type.startsWith("image/")) return;
+
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.alt = "Wedding photo";
+    gallery.appendChild(img);
+  });
+}
+
+// COUNTDOWN
+const weddingDate = new Date(2026, 11, 20, 18, 0, 0);
+
+function updateCountdown() {
+  let distance = weddingDate.getTime() - Date.now();
+
+  if (distance <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<h2>Бүгүн биздин өзгөчө күнүбүз! ♥</h2>";
+    return;
+  }
+
+  const d = Math.floor(distance / 86400000);
+  const h = Math.floor((distance % 86400000) / 3600000);
+  const m = Math.floor((distance % 3600000) / 60000);
+  const s = Math.floor((distance % 60000) / 1000);
+
+  document.getElementById("days").textContent = d;
+  document.getElementById("hours").textContent = h;
+  document.getElementById("minutes").textContent = m;
+  document.getElementById("seconds").textContent = s;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
